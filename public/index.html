@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090E" />
+  <title>CLIPER AI — AI Video Clipping & Agency Studio</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi Utama">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="3"></circle>
+              <circle cx="6" cy="18" r="3"></circle>
+              <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+              <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+              <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">CLIPER AI</span>
+            <span class="brand-sub">AI Video Clipping SaaS</span>
+          </div>
+        </div>
+        <button id="toggle-sidebar-collapse-btn" class="sidebar-collapse-btn" type="button" title="Ringkas / Perluas Sidebar" aria-label="Ringkas atau perluas sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="demo-mode-pill">
+        <span class="pulse-dot"></span>
+        <span>DEMO LOKAL • Backend Siap</span>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip" id="sidebar-user-chip">
+          <div class="avatar" id="sidebar-avatar">OW</div>
+          <div class="user-meta">
+            <div class="user-name" id="sidebar-user-name">Owner Studio</div>
+            <div class="user-role" id="sidebar-user-role">Mode Demo • Owner</div>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-ghost btn-sm btn-block" type="button" style="margin-top:8px;">Keluar / Ganti Akun</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-title-group">
+            <h1 id="page-title" class="page-title">Dashboard Owner</h1>
+            <span id="page-badge" class="status-badge badge-demo">Mode Demo</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="btn btn-secondary btn-sm" type="button" data-nav="ai-clipper">
+            <span>AI Analyzer</span>
+          </button>
+          <button id="quick-role-btn" class="btn btn-ghost btn-sm" type="button" title="Ganti Role Demo">
+            <span id="quick-role-label">Owner</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <button class="btn btn-primary btn-sm" type="button" data-nav="upload-video">
+            <span>+ Upload</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Global Backend Notice Banner -->
+      <div class="backend-notice" role="status">
+        <span class="notice-tag">WEBSITE SAAS AKTIF</span>
+        <span class="notice-text">Antarmuka responsif HP &amp; Desktop siap. Analisis Gemini AI berjalan aman lewat backend server (Secrets), dan upload/pemotongan klip video lokal berjalan langsung di browser.</span>
+      </div>
+
+      <!-- Dynamic Page Container -->
+      <main id="page-content" class="page-content"></main>
+    </div>
+  </div>
+
+  <!-- Global Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts (classic order for file:// + WebView + HTTP compatibility) -->
+  <script defer src="js/services/supabaseConfig.js"></script>
+  <script defer src="js/services/aiService.js"></script>
+  <script defer src="js/services/ffmpegPipeline.js"></script>
+  <script defer src="js/state/store.js"></script>
+  <script defer src="js/pages/pagesAuthAndDashboards.js"></script>
+  <script defer src="js/pages/pagesAiAndMedia.js"></script>
+  <script defer src="js/pages/pagesEditorAndStudio.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

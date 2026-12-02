@@ -1,0 +1,6 @@
+{
+  "name": "CLIPER AI",
+  "description": "Platform AI video clipping dan agensi jasa clipping responsif untuk Android dengan dashboard Owner & Client, AI Clipper, Video Editor, Subtitle, Analytics, serta struktur siap integrasi Supabase, AI API, dan FFmpeg.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
